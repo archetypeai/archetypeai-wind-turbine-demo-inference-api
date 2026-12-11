@@ -115,6 +115,8 @@ re-run `build_library.py` to refresh the file. With the library precomputed, run
 only needs the **WT01 + WT09** data; the reference turbines (WT05, WT06) are only read
 when building the library.
 
+**Free trial:** the app's only model, Newton Omega 1.5 (`omega-embedding`), is also served on the free trial. Use a free-trial key with `ATAI_API_ENDPOINT=https://try.archetypeai.app/api`. The free trial is performance-limited, so expect slower responses than on production.
+
 Press **Start** to begin the replay (and **Stop** to end it). The library load is
 near-instant, so classification begins right away.
 

@@ -35,8 +35,7 @@ from typing import Generator
 import atexit
 
 import pandas as pd
-from archetypeai._errors import ApiError
-from archetypeai.api_client import ArchetypeAI
+from archetypeai import ApiError, ArchetypeAI
 
 import projections
 from data_loader import discover_turbines, load_turbine_window
@@ -266,7 +265,7 @@ def _get_client() -> ArchetypeAI:
             if not key:
                 raise RuntimeError("ATAI_API_KEY is not set")
             endpoint = _resolve_endpoint(os.environ.get("ATAI_API_ENDPOINT", ""))
-            _client = ArchetypeAI(key, api_endpoint=endpoint)
+            _client = ArchetypeAI(key, api_endpoint=endpoint, client="agent_skills")
         return _client
 
 
@@ -326,6 +325,7 @@ def _embed_window(scaled_channels: list[list[float]]) -> list[float]:
                 f"{client.api_endpoint}{SESSIONS_PATH}/{session_id}/query",
                 data_payload=body,
                 additional_headers={"Content-Type": "application/json"},
+                idempotent=True,  # same window, same vector: safe to resend
             )
             resp = payload.get("response") or {}
             # A window shorter than window_size comes back as success=false with
